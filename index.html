@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="?WHO IS THE MAFIA - Online social deduction game">
+  <title>?WHO IS THE MAFIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">?</span><span>WHO IS THE <b>MAFIA</b></span></a>
+    <div class="top-actions">
+      <button id="langBtn" class="ghost small">EN</button>
+      <button id="logoutBtn" class="ghost small hidden" data-i18n="logout">تسجيل الخروج</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="authView" class="auth-layout">
+      <div class="hero">
+        <div class="eyebrow"><span class="pulse"></span><span data-i18n="onlineGame">لعبة استنتاج اجتماعي أونلاين</span></div>
+        <h1><span>WHO IS</span><br><em>THE MAFIA?</em></h1>
+        <p data-i18n="heroText">كوّن فريقك، اكتشف الخائن، ولا تثق بأحد بسهولة.</p>
+        <div class="hero-stats">
+          <div><strong>4+</strong><small data-i18n="minPlayers">أقل عدد لاعبين</small></div>
+          <div><strong>24/7</strong><small data-i18n="online">اللعب عبر الإنترنت</small></div>
+          <div><strong>∞</strong><small data-i18n="rooms">غرف اللعب</small></div>
+        </div>
+      </div>
+      <div class="panel auth-panel">
+        <div class="panel-heading">
+          <span class="kicker" data-i18n="welcome">مرحباً بك في اللعبة</span>
+          <h2 id="authTitle" data-i18n="login">تسجيل الدخول</h2>
+          <p data-i18n="authHint">ادخل إلى حسابك أو أنشئ حساباً جديداً.</p>
+        </div>
+        <form id="authForm">
+          <label><span data-i18n="email">البريد الإلكتروني</span><input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+          <label><span data-i18n="password">كلمة المرور</span><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="••••••••"></label>
+          <label id="usernameWrap" class="hidden"><span data-i18n="username">اسم اللاعب</span><input id="username" maxlength="18" placeholder="MafiaPlayer"></label>
+          <button id="authSubmit" class="primary full" type="submit" data-i18n="login">تسجيل الدخول</button>
+        </form>
+        <p class="switch-auth"><span id="switchText" data-i18n="noAccount">ليس لديك حساب؟</span> <button id="switchAuth" class="text-btn" data-i18n="createAccount">إنشاء حساب</button></p>
+        <p id="authMessage" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="welcome-row">
+        <div><span class="kicker" data-i18n="dashboard">لوحة التحكم</span><h2><span data-i18n="hello">أهلاً،</span> <b id="displayName">Player</b></h2><p data-i18n="chooseNext">مستعد لجولة جديدة؟</p></div>
+        <div class="avatar" id="avatar">P</div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span data-i18n="wins">مرات الفوز</span><strong id="wins">0</strong><small>🏆</small></article>
+        <article class="stat-card"><span data-i18n="losses">مرات الخسارة</span><strong id="losses">0</strong><small>💀</small></article>
+        <article class="stat-card"><span data-i18n="matches">إجمالي المباريات</span><strong id="matches">0</strong><small>🎮</small></article>
+        <article class="stat-card"><span data-i18n="winRate">نسبة الفوز</span><strong id="winRate">0%</strong><small>📈</small></article>
+      </div>
+
+      <div class="section-title"><div><span class="kicker" data-i18n="playOnline">العب أونلاين</span><h2 data-i18n="gameRooms">غرف اللعب</h2></div><span class="live-label"><i></i><span data-i18n="live">مباشر</span></span></div>
+      <div class="room-actions">
+        <article class="panel action-card">
+          <div class="action-icon">＋</div><h3 data-i18n="createRoom">إنشاء غرفة</h3>
+          <p data-i18n="createRoomDesc">أنشئ غرفة خاصة وشارك الكود مع أصدقائك، أو افتحها للعامة.</p>
+          <form id="createRoomForm">
+            <label><span data-i18n="roomName">اسم الغرفة</span><input id="roomName" maxlength="28" required placeholder="The Last Night"></label>
+            <label><span data-i18n="roomType">نوع الغرفة</span><select id="roomType"><option value="public" data-i18n="publicRoom">عامة</option><option value="private" data-i18n="privateRoom">خاصة بكود</option></select></label>
+            <label><span data-i18n="maxPlayers">الحد الأقصى للاعبين</span><select id="maxPlayers"><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>12</option></select></label>
+            <button class="primary full" type="submit" data-i18n="create">إنشاء الغرفة</button>
+          </form>
+        </article>
+        <article class="panel action-card">
+          <div class="action-icon">⌕</div><h3 data-i18n="joinRoom">انضم لغرفة</h3>
+          <p data-i18n="joinRoomDesc">عندك كود غرفة؟ اكتبه هنا للانضمام إلى أصحابك.</p>
+          <form id="joinRoomForm">
+            <label><span data-i18n="roomCode">كود الغرفة</span><input id="roomCode" maxlength="6" required placeholder="A7K2Q9" class="code-input"></label>
+            <button class="primary full" type="submit" data-i18n="join">انضمام</button>
+          </form>
+          <div class="divider"><span data-i18n="or">أو</span></div>
+          <button id="refreshRooms" class="secondary full" data-i18n="browseRooms">استعراض الغرف العامة</button>
+        </article>
+      </div>
+
+      <div class="section-title room-list-title"><div><span class="kicker" data-i18n="findPlayers">ابحث عن لاعبين</span><h2 data-i18n="publicRooms">الغرف العامة</h2></div><span id="roomCount" class="count-pill">0</span></div>
+      <div id="publicRooms" class="public-rooms"><div class="empty-state" data-i18n="loadingRooms">جاري تحميل الغرف...</div></div>
+
+      <section id="lobbyPanel" class="panel lobby-panel hidden">
+        <div class="lobby-top"><div><span class="kicker" data-i18n="roomLobby">ردهة الغرفة</span><h2 id="lobbyName">Room</h2></div><div class="room-code-box"><small data-i18n="roomCode">كود الغرفة</small><strong id="lobbyCode">------</strong><button id="copyCode" class="ghost small" data-i18n="copy">نسخ</button></div></div>
+        <p id="lobbyStatus" class="muted"></p>
+        <div id="lobbyPlayers" class="player-list"></div>
+        <div class="lobby-footer"><button id="leaveRoom" class="secondary" data-i18n="leave">مغادرة الغرفة</button><button id="startGame" class="primary" data-i18n="startGame">بدء اللعبة</button></div>
+        <p id="lobbyMessage" class="message"></p>
+      </section>
+    </section>
+  </main>
+  <footer><span>© 2026 ?WHO IS THE MAFIA</span><span data-i18n="footer">لا تثق بأحد. اكتشف الحقيقة.</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
